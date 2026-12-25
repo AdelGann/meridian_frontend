@@ -14,6 +14,7 @@ import {
   LogOut,
   PanelLeftClose,
   PanelLeftOpen,
+  X,
 } from "lucide-react";
 import Logo from "@/components/logo";
 import ThemeToggle from "@/components/theme-toggle";
@@ -31,10 +32,17 @@ const items = [
   { href: "/news", label: "Noticias", icon: Newspaper },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({
+  mobile = false,
+  onClose,
+}: {
+  mobile?: boolean;
+  onClose?: () => void;
+} = {}) {
   const pathname = usePathname();
   const router = useRouter();
-  const [collapsed, setCollapsed] = useLocalStorage<boolean>("meridian:sidebar-collapsed", false);
+  const [collapsedPref, setCollapsed] = useLocalStorage<boolean>("meridian:sidebar-collapsed", false);
+  const collapsed = !mobile && collapsedPref;
   const [user, setUser] = useState<AuthUser | null>(null);
 
   useEffect(() => {
@@ -57,6 +65,7 @@ export default function Sidebar() {
 
   function logout() {
     clearAuth();
+    onClose?.();
     router.replace("/login");
   }
 
@@ -64,24 +73,43 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`shrink-0 border-r border-line flex flex-col bg-surface h-full transition-[width] duration-200 ${
-        collapsed ? "w-16" : "w-60"
-      }`}
+      className={
+        mobile
+          ? "w-72 max-w-[85vw] h-full shrink-0 border-r border-line flex flex-col bg-surface"
+          : `hidden lg:flex shrink-0 border-r border-line flex-col bg-surface h-full transition-[width] duration-200 ${
+              collapsed ? "w-16" : "w-60"
+            }`
+      }
     >
       <div
         className={`flex items-center border-b border-line shrink-0 ${
-          collapsed ? "justify-center px-2 py-4" : "justify-between px-4 py-5"
+          mobile
+            ? "justify-between px-4 py-4"
+            : collapsed
+              ? "justify-center px-2 py-4"
+              : "justify-between px-4 py-5"
         }`}
       >
         {!collapsed && <Logo />}
-        <button
-          onClick={() => setCollapsed((c) => !c)}
-          title={collapsed ? "Expandir menú" : "Colapsar menú"}
-          aria-label={collapsed ? "Expandir menú" : "Colapsar menú"}
-          className="flex items-center justify-center w-9 h-9 rounded-lg border border-line text-muted hover:text-fg hover:border-accent transition-colors cursor-pointer"
-        >
-          {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
-        </button>
+        {mobile ? (
+          <button
+            onClick={onClose}
+            title="Cerrar menú"
+            aria-label="Cerrar menú"
+            className="flex items-center justify-center w-9 h-9 rounded-lg border border-line text-muted hover:text-fg hover:border-accent transition-colors cursor-pointer"
+          >
+            <X size={18} />
+          </button>
+        ) : (
+          <button
+            onClick={() => setCollapsed((c) => !c)}
+            title={collapsed ? "Expandir menú" : "Colapsar menú"}
+            aria-label={collapsed ? "Expandir menú" : "Colapsar menú"}
+            className="flex items-center justify-center w-9 h-9 rounded-lg border border-line text-muted hover:text-fg hover:border-accent transition-colors cursor-pointer"
+          >
+            {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+          </button>
+        )}
       </div>
 
       <nav
@@ -95,6 +123,7 @@ export default function Sidebar() {
             <Link
               key={href}
               href={href}
+              onClick={onClose}
               title={collapsed ? label : undefined}
               aria-label={label}
               className={`flex items-center rounded-lg text-sm transition-colors ${

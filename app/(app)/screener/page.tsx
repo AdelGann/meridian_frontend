@@ -108,21 +108,21 @@ export default function ScreenerPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 sm:mb-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Screener</h1>
-          <p className="text-sm text-muted mt-1">Todos los activos de Binance, con Score en tus favoritos.</p>
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Screener</h1>
+          <p className="text-xs sm:text-sm text-muted mt-1">Todos los activos de Binance, con Score en tus favoritos.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <button
             onClick={() => setOpenSelector(true)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-line text-sm text-muted hover:text-fg hover:border-accent transition-colors"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-line text-xs sm:text-sm text-muted hover:text-fg hover:border-accent transition-colors"
           >
             <Star size={14} className="text-warn" fill="currentColor" />
             Favoritos ({favorites.length})
           </button>
           <span className={`w-2 h-2 rounded-full ${wsConnected ? "bg-good" : "bg-warn"}`} />
-          <span className="text-sm text-muted">
+          <span className="text-xs sm:text-sm text-muted">
             {wsConnected ? "en vivo (WS)" : live ? "sin tiempo real" : "cargando…"}
           </span>
         </div>
@@ -130,50 +130,54 @@ export default function ScreenerPage() {
 
       <FavoritesSelector open={openSelector} onClose={() => setOpenSelector(false)} />
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
         {[
           { label: "Activos", value: String(rows.length) },
           { label: "Señales BUY", value: String(withScore.filter((r) => r.action === "BUY").length) },
           { label: "Mejor score", value: withScore.length ? String(Math.max(...withScore.map((r) => r.score!))) : "—" },
           { label: "Sobre EMA200", value: String(withScore.filter((r) => r.emaState === "above").length) },
         ].map((s) => (
-          <div key={s.label} className="rounded-xl border border-line bg-surface p-4">
-            <div className="text-2xl font-semibold tabular-nums text-accent">{s.value}</div>
-            <div className="text-xs text-muted mt-1">{s.label}</div>
+          <div key={s.label} className="rounded-xl border border-line bg-surface p-3 sm:p-4">
+            <div className="text-xl sm:text-2xl font-semibold tabular-nums text-accent">{s.value}</div>
+            <div className="text-[11px] sm:text-xs text-muted mt-1">{s.label}</div>
           </div>
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-1 mb-4">
-        {INTERVALS.map((tf) => (
-          <button
-            key={tf}
-            onClick={() => setTimeframe(tf)}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-              interval === tf ? "bg-primary text-white" : "bg-surface text-muted hover:text-fg border border-line"
-            }`}
-          >
-            {tf.toUpperCase()}
-          </button>
-        ))}
-        <span className="text-xs text-muted ml-2">timeframe de los indicadores</span>
-        {scoresLoading && (
-          <span className="flex items-center gap-1.5 text-xs text-muted ml-3">
-            <Loader2 size={13} className="animate-spin" /> cargando {interval.toUpperCase()}…
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center mb-3 sm:mb-4">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+          {INTERVALS.map((tf) => (
+            <button
+              key={tf}
+              onClick={() => setTimeframe(tf)}
+              className={`shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
+                interval === tf ? "bg-primary text-white" : "bg-surface text-muted hover:text-fg border border-line"
+              }`}
+            >
+              {tf.toUpperCase()}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-2 sm:ml-auto">
+          {scoresLoading && (
+            <span className="flex items-center gap-1.5 text-xs text-muted">
+              <Loader2 size={13} className="animate-spin" /> cargando {interval.toUpperCase()}…
+            </span>
+          )}
+          <span className="hidden md:inline text-xs text-muted">
+            timeframe de los indicadores
           </span>
-        )}
-        <div className="ml-auto">
-          <IndicatorsHelp />
+          <IndicatorsHelp className="ml-auto sm:ml-2" />
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 mb-4">
-        <div className="flex items-center gap-1">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 mb-4">
+        <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0">
           {TABS.map((t) => (
             <button
               key={t.key}
               onClick={() => setTab(t.key)}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                 tab === t.key ? "bg-primary text-white" : "bg-surface text-muted hover:text-fg border border-line"
               }`}
             >
@@ -181,7 +185,7 @@ export default function ScreenerPage() {
             </button>
           ))}
         </div>
-        <div className="relative flex-1 min-w-[180px]">
+        <div className="relative flex-1 min-w-0">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <input
             value={query}
@@ -192,8 +196,78 @@ export default function ScreenerPage() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-line overflow-hidden bg-surface">
-        <table className="w-full text-sm">
+      {/* Vista móvil: cards */}
+      <div className="md:hidden flex flex-col gap-2">
+        {isFutures && loadingStocks && filtered.length === 0 ? (
+          <p className="text-center text-sm text-muted py-8">Cargando activos…</p>
+        ) : filtered.length === 0 ? (
+          <p className="text-center text-sm text-muted py-8">Sin resultados.</p>
+        ) : (
+          filtered.slice(0, 100).map((a) => {
+            const s = semaforo(a.distSupport);
+            const t = triggerPrices(a);
+            const content = (
+              <>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span className="font-medium truncate">{a.name}</span>
+                      <span className="text-xs text-muted">{a.symbol}</span>
+                      {isFutures && (
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-primary/15 text-accent">Bolsa</span>
+                      )}
+                    </div>
+                    <div className="text-[11px] text-muted mt-1 tabular-nums">
+                      RSI {a.rsi ?? "—"} · {s.label}
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="text-sm font-medium tabular-nums">
+                      {a.price ? a.price.toLocaleString("en-US", { maximumFractionDigits: 6 }) : "—"}
+                    </div>
+                    {a.change24h !== null && (
+                      <div className={`text-[11px] tabular-nums ${a.change24h >= 0 ? "text-good" : "text-bad"}`}>
+                        {a.change24h >= 0 ? "+" : ""}{a.change24h.toFixed(2)}%
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div className="mt-3 flex items-start justify-between gap-2">
+                  <span className={`inline-block min-w-[2.5rem] text-center px-2 py-0.5 rounded-md border text-xs tabular-nums ${scoreBadge(a.score)}`}>
+                    {a.score ?? "—"}
+                  </span>
+                  <div className="text-right">
+                    {a.action === "BUY" ? (
+                      <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-good/15 text-good">BUY</span>
+                    ) : a.action === "WAIT" ? (
+                      <>
+                        <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-elevated text-muted">WAIT</span>
+                        {t && (
+                          <div className="text-[10px] text-muted tabular-nums mt-1">
+                            compra ~${t.buy.toLocaleString("en-US", { maximumFractionDigits: 4 })} · venta ~${t.sell.toLocaleString("en-US", { maximumFractionDigits: 4 })}
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <span className="text-muted">—</span>
+                    )}
+                  </div>
+                </div>
+              </>
+            );
+            const cls = "rounded-xl border border-line bg-surface p-3.5 active:bg-elevated/60";
+            return isFutures ? (
+              <div key={a.symbol} className={cls}>{content}</div>
+            ) : (
+              <Link key={a.symbol} href={`/screener/${a.symbol}`} className={cls}>{content}</Link>
+            );
+          })
+        )}
+      </div>
+
+      {/* Vista escritorio: tabla */}
+      <div className="hidden md:block rounded-xl border border-line overflow-x-auto bg-surface">
+        <table className="w-full text-sm min-w-[820px]">
           <thead>
             <tr className="bg-surface text-muted text-left">
               <th className="px-4 py-3 font-medium">Activo</th>
@@ -277,7 +351,7 @@ export default function ScreenerPage() {
         </table>
       </div>
 
-      <p className="text-xs text-muted mt-4">
+      <p className="text-[11px] sm:text-xs text-muted mt-3 sm:mt-4">
         Mostrando {Math.min(filtered.length, 100)} de {filtered.length}. Agregá un activo a favoritos para ver su Score.
       </p>
     </div>

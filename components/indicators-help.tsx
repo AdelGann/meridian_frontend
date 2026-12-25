@@ -137,23 +137,25 @@ export default function IndicatorsHelp({ className = "" }: { className?: string 
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line text-xs text-muted hover:text-fg hover:border-accent transition-colors cursor-pointer ${className}`}
+        className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-line text-xs text-muted hover:text-fg hover:border-accent transition-colors cursor-pointer ${className}`}
       >
-        <HelpCircle size={14} /> Cómo leer los indicadores
+        <HelpCircle size={14} />
+        <span className="hidden sm:inline">Cómo leer los indicadores</span>
+        <span className="sm:hidden">Ayuda</span>
       </button>
 
       {open && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4"
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-2xl border border-line bg-surface p-6"
+            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-surface p-4 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
-                <h2 className="text-lg font-semibold tracking-tight">Cómo leer los indicadores</h2>
+                <h2 className="text-base sm:text-lg font-semibold tracking-tight">Cómo leer los indicadores</h2>
                 <p className="text-xs text-muted mt-1">
                   Cada temporalidad usa sus propias velas: al cambiar el timeframe, todos los indicadores se recalculan.
                 </p>
@@ -168,7 +170,7 @@ export default function IndicatorsHelp({ className = "" }: { className?: string 
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               {SECTIONS.map((sec) => (
                 <section key={sec.title} className="rounded-xl border border-line bg-elevated/30 p-4">
                   <h3 className="text-sm font-medium mb-2 text-accent">{sec.title}</h3>

@@ -16,7 +16,7 @@ import {
   Area,
   ReferenceLine,
 } from "recharts";
-import { Target, TrendingUp, Scale, TrendingDown, ArrowUpRight, ArrowDownRight, Trophy, Flame } from "lucide-react";
+import { Target, TrendingUp, Scale, TrendingDown, ArrowUpRight, ArrowDownRight, Trophy, Flame, type LucideIcon } from "lucide-react";
 import type { Signal, Trade } from "@/lib/types";
 
 // El diario de operaciones/señales se conectará al backend (modelo Trade pendiente).
@@ -77,15 +77,15 @@ const donutData = [
   { name: "Perdidos", value: losses.length },
 ];
 
-function Kpi({ label, value, sub, icon: Icon, tone }: { label: string; value: string; sub?: string; icon: any; tone?: "good" | "bad" | "accent" }) {
+function Kpi({ label, value, sub, icon: Icon, tone }: { label: string; value: string; sub?: string; icon: LucideIcon; tone?: "good" | "bad" | "accent" }) {
   const color = tone === "good" ? "text-good" : tone === "bad" ? "text-bad" : "text-accent";
   return (
-    <div className="rounded-xl border border-line bg-surface p-5">
+    <div className="rounded-xl border border-line bg-surface p-4 sm:p-5">
       <div className="flex items-center justify-between">
         <span className="text-xs text-muted">{label}</span>
         <Icon size={16} className={color} />
       </div>
-      <div className={`text-3xl font-semibold tabular-nums mt-2 ${color}`}>{value}</div>
+      <div className={`text-2xl sm:text-3xl font-semibold tabular-nums mt-2 ${color}`}>{value}</div>
       {sub && <div className="text-xs text-muted mt-1">{sub}</div>}
     </div>
   );
@@ -108,7 +108,7 @@ export default function AnalyticsPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight">Analítica</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Analítica</h1>
         <p className="text-sm text-muted mt-1">Rendimiento de tu trading, de un vistazo.</p>
         {events.length === 0 && (
           <p className="text-sm text-muted mt-1">Aún no hay operaciones registradas.</p>
@@ -116,7 +116,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* KPIs */}
-      <div className="grid grid-cols-2 lg:grid-cols-6 gap-4 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-5 sm:mb-6">
         <Kpi label="Win rate" value={`${winRate}%`} sub={`${wins.length} de ${events.length}`} icon={Target} tone="accent" />
         <Kpi label="P&L total" value={`${totalPnl >= 0 ? "+" : ""}${totalPnl.toFixed(1)}%`} icon={totalPnl >= 0 ? TrendingUp : TrendingDown} tone={totalPnl >= 0 ? "good" : "bad"} />
         <Kpi label="Profit factor" value={profitFactor.toFixed(2)} icon={Scale} tone="accent" />
@@ -126,8 +126,8 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Equity curve + donut */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        <div className="lg:col-span-2 rounded-xl border border-line bg-surface p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 mb-6">
+        <div className="lg:col-span-2 rounded-xl border border-line bg-surface p-4 sm:p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-medium">Curva de equity</h2>
             <span className={`text-sm font-semibold tabular-nums ${totalPnl >= 0 ? "text-good" : "text-bad"}`}>
@@ -145,14 +145,14 @@ export default function AnalyticsPage() {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
               <XAxis dataKey="index" hide />
               <YAxis tick={{ fill: "var(--muted)", fontSize: 12 }} axisLine={false} tickLine={false} />
-              <Tooltip cursor={{ stroke: "var(--line)" }} contentStyle={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 8, fontSize: 12 }} labelFormatter={() => ""} formatter={(v: any) => [`${v}%`, "Acumulado"]} />
+              <Tooltip cursor={{ stroke: "var(--line)" }} contentStyle={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 8, fontSize: 12 }} labelFormatter={() => ""} formatter={(v) => [`${v ?? 0}%`, "Acumulado"]} />
               <ReferenceLine y={0} stroke="var(--muted)" strokeDasharray="4 4" />
               <Area type="monotone" dataKey="value" stroke="#3b82f6" strokeWidth={2.5} fill="url(#eq)" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
 
-        <div className="rounded-xl border border-line bg-surface p-6 flex flex-col">
+        <div className="rounded-xl border border-line bg-surface p-4 sm:p-6 flex flex-col">
           <h2 className="font-medium mb-4">Win / Loss</h2>
           <div className="relative flex-1">
             <ResponsiveContainer width="100%" height={220}>
@@ -176,8 +176,8 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Mensual + extremos */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        <div className="lg:col-span-2 rounded-xl border border-line bg-surface p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 mb-6">
+        <div className="lg:col-span-2 rounded-xl border border-line bg-surface p-4 sm:p-6">
           <h2 className="font-medium mb-4">Resultado por mes</h2>
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={monthly} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
@@ -194,7 +194,7 @@ export default function AnalyticsPage() {
           </ResponsiveContainer>
         </div>
 
-        <div className="rounded-xl border border-line bg-surface p-6 flex flex-col justify-between">
+        <div className="rounded-xl border border-line bg-surface p-4 sm:p-6 flex flex-col justify-between">
           <h2 className="font-medium mb-4">Extremos</h2>
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between rounded-lg bg-elevated/50 px-4 py-3">
@@ -214,7 +214,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Tabla */}
-      <div className="rounded-xl border border-line overflow-hidden bg-surface">
+      <div className="rounded-xl border border-line overflow-x-auto bg-surface">
         <div className="flex flex-wrap items-center gap-3 p-4 border-b border-line">
           <select value={filterType} onChange={(e) => { setFilterType(e.target.value); setPage(1); }} className="rounded-lg bg-ink border border-line px-3 py-1.5 text-sm outline-none focus:border-accent">
             <option value="all">Todos los tipos</option>
@@ -228,7 +228,7 @@ export default function AnalyticsPage() {
           </select>
           <span className="text-xs text-muted ml-auto">{filtered.length} resultados</span>
         </div>
-        <table className="w-full text-sm">
+        <table className="w-full text-sm min-w-[520px]">
           <thead>
             <tr className="bg-surface text-muted text-left border-b border-line">
               <th className="px-4 py-3 font-medium">Fecha</th>

@@ -110,7 +110,7 @@ export default function Predictor({
   const price = result?.price ?? null;
 
   return (
-    <div className="rounded-xl border border-line bg-surface p-5">
+    <div className="rounded-xl border border-line bg-surface p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2">
           <h2 className="font-medium">Predicter — rango probable</h2>
@@ -138,8 +138,66 @@ export default function Predictor({
             </span>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+          {/* Vista móvil: tarjetas por plazo */}
+          <div className="md:hidden flex flex-col gap-2">
+            {result.horizons?.map((h) => {
+              const max = h.max_reached;
+              const min = h.min_reached;
+              const potential =
+                min?.p50 != null && max?.p50 != null && min.p50 > 0
+                  ? ((max.p50 / min.p50) - 1) * 100
+                  : null;
+              return (
+                <div key={h.key} className="rounded-lg border border-line bg-elevated/30 p-3">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-sm font-medium">{h.label}</span>
+                    <span className="text-[10px] text-muted text-right">
+                      base {h.base} · {h.steps} {h.steps === 1 ? "paso" : "pasos"} · n={h.n_candles ?? "—"}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <div className="text-[11px] text-bad font-medium mb-1">↓ Vela baja (comprar)</div>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="text-bad font-semibold text-sm tabular-nums">{fmtPrice(min?.p50)}</span>
+                        <span className="px-1.5 py-0.5 rounded bg-bad/15 text-bad text-[10px] font-medium tabular-nums">
+                          {pctText(price, min?.p50)}
+                        </span>
+                      </div>
+                      <div className="text-[10px] text-muted mt-1 tabular-nums">
+                        p25–p75: {fmtPrice(min?.p25)} – {fmtPrice(min?.p75)}
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-[11px] text-good font-medium mb-1">↑ Vela alta (vender)</div>
+                      <div className="flex items-center justify-end gap-1.5 flex-wrap">
+                        <span className="text-good font-semibold text-sm tabular-nums">{fmtPrice(max?.p50)}</span>
+                        <span className="px-1.5 py-0.5 rounded bg-good/15 text-good text-[10px] font-medium tabular-nums">
+                          {pctText(price, max?.p50)}
+                        </span>
+                      </div>
+                      <div className="text-[10px] text-muted mt-1 tabular-nums">
+                        p25–p75: {fmtPrice(max?.p25)} – {fmtPrice(max?.p75)}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-2.5 pt-2 border-t border-line flex items-center justify-between gap-2 text-xs">
+                    <span className="text-accent font-semibold tabular-nums">
+                      Potencial {potential != null ? `${potential >= 0 ? "+" : ""}${potential.toFixed(2)}%` : "—"}
+                    </span>
+                    <span className="tabular-nums whitespace-nowrap">
+                      <span className="text-good font-medium">↑ {pctProb(h.close_above)}</span>
+                      <span className="text-muted"> · </span>
+                      <span className="text-bad font-medium">↓ {pctProb(h.close_below)}</span>
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full text-sm min-w-[780px]">
               <thead>
                 <tr className="text-left text-muted border-b border-line align-bottom">
                   <th className="py-2 pr-3 font-medium">Plazo</th>
@@ -226,12 +284,12 @@ export default function Predictor({
             </table>
           </div>
 
-          <p className="mt-3 text-xs text-muted">
-            "Vela baja/alta probable" = mediana (p50) del mínimo/máximo que alcanza cada ruta
+          <p className="mt-3 text-[11px] sm:text-xs text-muted">
+            «Vela baja/alta probable» = mediana (p50) del mínimo/máximo que alcanza cada ruta
             simulada en ese plazo (~50% de las rutas llegan al menos a ese nivel); el rango
-            p25–p75 muestra su dispersión. "Potencial" = recorrido del mínimo probable
+            p25–p75 muestra su dispersión. «Potencial» = recorrido del mínimo probable
             (compra) al máximo probable (venta) — no garantiza el orden de toque ni incluye
-            comisiones. "Vela alcista/bajista" = probabilidad de que al final del plazo el
+            comisiones. «Vela alcista/bajista» = probabilidad de que al final del plazo el
             precio cierre por arriba/abajo del precio actual. Simulación: base 1m para 1
             minuto y base 1h para 1 hora a 1 mes (mismas trayectorias, checkpoints
             1/24/168/720), muestreo por ventana de sesión ±1 h, σ/hora con velas 1h y deriva

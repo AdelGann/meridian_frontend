@@ -260,6 +260,7 @@ export default function Chart({
     const last = data[data.length - 1];
     if (livePrice == null) return last;
     const seconds = INTERVAL_SECONDS[interval] ?? 86400;
+    // eslint-disable-next-line react-hooks/purity
     const bucket = Math.floor(Date.now() / 1000 / seconds) * seconds;
     if (last.time >= bucket) {
       return {
@@ -320,11 +321,11 @@ export default function Chart({
       )}
 
       <div className="relative">
-        <div ref={containerRef} className="w-full h-[560px]" />
+        <div ref={containerRef} className="w-full h-[300px] sm:h-[420px] lg:h-[560px]" />
 
         {/* Tooltip OHLC del hover */}
         {hovered && (
-          <div className="absolute top-2 left-2 z-10 flex flex-wrap items-center gap-3 text-xs tabular-nums bg-elevated/90 border border-line rounded-lg px-3 py-1.5 backdrop-blur">
+          <div className="absolute top-2 left-2 z-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] sm:text-xs tabular-nums bg-elevated/90 border border-line rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 max-w-[calc(100%-4.5rem)] backdrop-blur">
             <span className="text-muted">
               Vela <span className="text-fg font-medium">{fmtCandleTime(hovered.time, interval)}</span>
             </span>

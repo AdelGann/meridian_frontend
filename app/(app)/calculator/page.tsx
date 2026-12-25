@@ -36,7 +36,7 @@ export default function CalculatorPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight">Calculadora OCO</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Calculadora OCO</h1>
         <p className="text-sm text-muted mt-1">Regla 50/50: mitad en soporte, mitad para promediar.</p>
       </div>
 
@@ -83,26 +83,26 @@ export default function CalculatorPage() {
           return (
             <Form>
               {/* Stats */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
                 {[
                   { label: "Capital", value: `$${capital.toFixed(0)}`, icon: Wallet, color: "text-accent" },
                   { label: "Ganancia (+10%)", value: `+$${gain10.toFixed(0)}`, icon: TrendingUp, color: "text-good" },
                   { label: "Riesgo", value: `-$${risk.toFixed(0)}`, icon: ShieldAlert, color: "text-bad" },
                   { label: "Break-even", value: `$${breakEven.toFixed(2)}`, icon: Target, color: "text-fg" },
                 ].map((s) => (
-                  <div key={s.label} className="rounded-xl border border-line bg-surface p-5">
+                  <div key={s.label} className="rounded-xl border border-line bg-surface p-4 sm:p-5">
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-muted">{s.label}</span>
                       <s.icon size={16} className={s.color} />
                     </div>
-                    <div className={`text-2xl font-semibold tabular-nums mt-2 ${s.color}`}>{s.value}</div>
+                    <div className={`text-xl sm:text-2xl font-semibold tabular-nums mt-2 ${s.color}`}>{s.value}</div>
                   </div>
                 ))}
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-6">
                 {/* Datos */}
-                <div className="lg:col-span-2 rounded-xl border border-line bg-surface p-6">
+                <div className="lg:col-span-2 rounded-xl border border-line bg-surface p-4 sm:p-6">
                   <h2 className="font-medium mb-5">Datos</h2>
                   <div className="flex flex-col gap-4">
                     <div className="flex flex-col gap-1.5">
@@ -128,7 +128,7 @@ export default function CalculatorPage() {
                 </div>
 
                 {/* Visual */}
-                <div className="lg:col-span-3 rounded-xl border border-line bg-surface p-6 flex flex-col">
+                <div className="lg:col-span-3 rounded-xl border border-line bg-surface p-4 sm:p-6 flex flex-col">
                   <h2 className="font-medium mb-2">Plan de órdenes</h2>
 
                   {/* Escala de precios horizontal */}
@@ -168,7 +168,7 @@ export default function CalculatorPage() {
                     </div>
                   </div>
 
-                  <div className="flex gap-3">
+                  <div className="flex flex-col sm:flex-row gap-3">
                     <button type="submit" className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary hover:bg-primary-bright font-medium transition-colors">
                       <Save size={15} /> Guardar cálculo
                     </button>
@@ -184,7 +184,7 @@ export default function CalculatorPage() {
         }}
       </Formik>
 
-      <div className="mt-8">
+      <div className="mt-6 sm:mt-8">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold tracking-tight">Cálculos guardados</h2>
           <span className="text-xs text-muted">{history.length} en total</span>
@@ -192,8 +192,8 @@ export default function CalculatorPage() {
         {history.length === 0 ? (
           <p className="text-sm text-muted">Todavía no guardaste ningún cálculo.</p>
         ) : (
-          <div className="rounded-xl border border-line overflow-hidden bg-surface">
-            <table className="w-full text-sm">
+          <div className="rounded-xl border border-line overflow-x-auto bg-surface">
+            <table className="w-full text-sm min-w-[560px]">
               <thead>
                 <tr className="bg-surface text-muted text-left border-b border-line">
                   <th className="px-4 py-3 font-medium">Fecha</th>

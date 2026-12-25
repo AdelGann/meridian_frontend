@@ -60,13 +60,13 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6">
+    <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 py-8">
       <div className="w-full max-w-sm">
-        <div className="flex justify-center mb-8">
+        <div className="flex justify-center mb-6 sm:mb-8">
           <Logo size={30} />
         </div>
 
-        <div className="rounded-2xl bg-surface border border-line p-8">
+        <div className="rounded-2xl bg-surface border border-line p-5 sm:p-8">
           <div className="flex rounded-lg bg-elevated p-1 mb-6">
             {(["login", "register"] as const).map((m) => (
               <button

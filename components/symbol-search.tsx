@@ -45,7 +45,7 @@ export default function SymbolSearch({
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 rounded-lg bg-surface border border-line px-3 py-2 hover:border-accent transition-colors"
+        className="flex items-center gap-2 max-w-full rounded-lg bg-surface border border-line px-3 py-2 hover:border-accent transition-colors"
       >
         <span className="font-medium text-sm">{value}</span>
         {current && <span className="text-xs text-muted">{current.baseAsset}</span>}
@@ -53,7 +53,7 @@ export default function SymbolSearch({
       </button>
 
       {open && (
-        <div className="absolute z-30 mt-2 w-72 rounded-xl border border-line bg-surface shadow-xl">
+        <div className="absolute z-30 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-surface shadow-xl">
           <div className="relative p-3 border-b border-line">
             <Search size={15} className="absolute left-6 top-1/2 -translate-y-1/2 text-muted" />
             <input

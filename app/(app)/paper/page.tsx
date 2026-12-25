@@ -106,20 +106,20 @@ export default function TradePage() {
 	return (
 		<div>
 			<div className="mb-6">
-				<h1 className="text-2xl font-semibold tracking-tight">Trading</h1>
+				<h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Trading</h1>
 				<p className="text-sm text-muted mt-1">
 					Practica tus operaciones con dinero virtual y sin riesgo.
 				</p>
 			</div>
 
-			<div className="flex flex-wrap items-center gap-3 mb-6">
+			<div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-5 sm:mb-6">
 				<SymbolSearch value={symbol} onChange={setSymbol} />
-				<div className="flex items-center gap-1">
+				<div className="flex items-center gap-1 overflow-x-auto pb-1 max-w-full">
 					{INTERVALS.map((tf) => (
 						<button
 							key={tf}
 							onClick={() => setInterval(tf)}
-							className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${interval === tf ? "bg-primary text-white" : "bg-surface text-muted hover:text-fg border border-line"}`}
+							className={`shrink-0 px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${interval === tf ? "bg-primary text-white" : "bg-surface text-muted hover:text-fg border border-line"}`}
 						>
 							{tf.toUpperCase()}
 						</button>
@@ -131,8 +131,8 @@ export default function TradePage() {
 				</div>
 			</div>
 
-			<div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-				<div className="lg:col-span-2 rounded-xl border border-line bg-surface p-4">
+			<div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+				<div className="lg:col-span-2 rounded-xl border border-line bg-surface p-3 sm:p-4">
 					<div className="flex items-baseline gap-2 mb-2">
 						<span className="text-xl font-semibold tabular-nums">
 							{currentPrice
@@ -145,7 +145,7 @@ export default function TradePage() {
 					<ChartLegend />
 				</div>
 
-				<div className="rounded-xl border border-line bg-surface p-5">
+				<div className="rounded-xl border border-line bg-surface p-4 sm:p-5">
 					<Formik
 						initialValues={{ side: "buy" as OrderSide, type: "market" as OrderType, price: 0, amount: 100 }}
 						validate={zodValidator(orderSchema)}
@@ -312,7 +312,7 @@ export default function TradePage() {
 
 			{/* Pestañas */}
 			<div className="mt-6">
-				<div className="flex items-center gap-1 mb-4">
+				<div className="flex items-center gap-1 overflow-x-auto pb-1 mb-4">
 					{(
 						[
 							["posiciones", "Posiciones"],
@@ -323,7 +323,7 @@ export default function TradePage() {
 						<button
 							key={k}
 							onClick={() => setTab(k)}
-							className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${tab === k ? "bg-primary text-white" : "bg-surface text-muted hover:text-fg border border-line"}`}
+							className={`shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${tab === k ? "bg-primary text-white" : "bg-surface text-muted hover:text-fg border border-line"}`}
 						>
 							{label}
 							{k === "ordenes" && openOrders.length > 0 ? ` (${openOrders.length})` : ""}
@@ -332,11 +332,11 @@ export default function TradePage() {
 				</div>
 
 				{tab === "posiciones" && (
-					<div className="rounded-xl border border-line overflow-hidden bg-surface">
+					<div className="rounded-xl border border-line overflow-x-auto bg-surface">
 						{account.positions.length === 0 ? (
 							<p className="p-5 text-sm text-muted">No tenés posiciones abiertas.</p>
 						) : (
-							<table className="w-full text-sm">
+							<table className="w-full text-sm min-w-[520px]">
 								<thead>
 									<tr className="bg-surface text-muted text-left border-b border-line">
 										<th className="px-4 py-3 font-medium">Activo</th>
@@ -373,11 +373,11 @@ export default function TradePage() {
 				)}
 
 				{tab === "ordenes" && (
-					<div className="rounded-xl border border-line overflow-hidden bg-surface">
+					<div className="rounded-xl border border-line overflow-x-auto bg-surface">
 						{openOrders.length === 0 ? (
 							<p className="p-5 text-sm text-muted">No tenés órdenes pendientes.</p>
 						) : (
-							<table className="w-full text-sm">
+							<table className="w-full text-sm min-w-[520px]">
 								<thead>
 									<tr className="bg-surface text-muted text-left border-b border-line">
 										<th className="px-4 py-3 font-medium">Activo</th>
@@ -421,11 +421,11 @@ export default function TradePage() {
 				)}
 
 				{tab === "historial" && (
-					<div className="rounded-xl border border-line overflow-hidden bg-surface">
+					<div className="rounded-xl border border-line overflow-x-auto bg-surface">
 						{history.length === 0 ? (
 							<p className="p-5 text-sm text-muted">Todavía no ejecutaste órdenes.</p>
 						) : (
-							<table className="w-full text-sm">
+							<table className="w-full text-sm min-w-[520px]">
 								<thead>
 									<tr className="bg-surface text-muted text-left border-b border-line">
 										<th className="px-4 py-3 font-medium">Fecha</th>

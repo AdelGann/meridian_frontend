@@ -41,13 +41,13 @@ export default function FavoritesSelector({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4" onClick={onClose}>
       <div
-        className="w-full max-w-lg rounded-2xl bg-surface border border-line p-6"
+        className="w-full max-w-lg max-h-[88vh] flex flex-col rounded-2xl bg-surface border border-line p-4 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold">Favoritos</h2>
+          <h2 className="text-base sm:text-lg font-semibold">Favoritos</h2>
           <button onClick={onClose} className="text-muted hover:text-fg transition-colors">
             <X size={18} />
           </button>
@@ -63,7 +63,7 @@ export default function FavoritesSelector({
           />
         </div>
 
-        <div className="max-h-96 overflow-y-auto flex flex-col gap-0.5">
+        <div className="max-h-64 sm:max-h-96 overflow-y-auto flex flex-col gap-0.5">
           {filtered.map((s) => {
             const fav = favorites.includes(s.symbol);
             return (

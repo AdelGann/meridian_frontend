@@ -4,7 +4,7 @@ export default function NewsPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight">Noticias</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Noticias</h1>
         <p className="text-sm text-muted mt-1">
           Titulares del mercado con sentimiento estimado.
         </p>

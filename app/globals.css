@@ -98,3 +98,12 @@ html[data-theme="dark"]::view-transition-new(root) {
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
+
+html,
+body {
+  max-width: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}

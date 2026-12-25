@@ -35,13 +35,13 @@ export default function BacktestPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight">Backtesting</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Backtesting</h1>
         <p className="text-sm text-muted mt-1">Simulá tu estrategia sobre el histórico y guardá los resultados.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-6">
         {/* Configuración */}
-        <div className="lg:col-span-2 rounded-xl border border-line bg-surface p-6">
+        <div className="lg:col-span-2 rounded-xl border border-line bg-surface p-4 sm:p-6">
           <h2 className="font-medium mb-4">Configuración</h2>
           <Formik
             initialValues={{ symbol: "ETHUSDT", tp: 10, sl: 3 }}
@@ -85,7 +85,7 @@ export default function BacktestPage() {
                     <span className="text-sm font-semibold tabular-nums text-accent">1 : {ratio.toFixed(1)}</span>
                   </div>
 
-                  <div className="flex gap-3">
+                  <div className="flex flex-wrap gap-3">
                     <button type="button" onClick={() => submitForm()} className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary hover:bg-primary-bright font-medium transition-colors">
                       <Play size={15} /> Correr backtest
                     </button>
@@ -102,11 +102,11 @@ export default function BacktestPage() {
         </div>
 
         {/* Resultado */}
-        <div className="lg:col-span-3 rounded-xl border border-line bg-surface p-6">
+        <div className="lg:col-span-3 rounded-xl border border-line bg-surface p-4 sm:p-6">
           <h2 className="font-medium mb-4">Resultado</h2>
           {current ? (
             <div>
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
                 {[
                   { label: "Win rate", value: `${current.winRate}%`, icon: Target, color: tone(current.winRate, 50, 40) },
                   { label: "Profit factor", value: current.profitFactor.toFixed(2), icon: Scale, color: tone(current.profitFactor, 1.5, 1.2) },
@@ -147,7 +147,7 @@ export default function BacktestPage() {
         </div>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-6 sm:mt-8">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold tracking-tight">Backtests guardados</h2>
           <span className="text-xs text-muted">{history.length} en total</span>
@@ -155,8 +155,8 @@ export default function BacktestPage() {
         {history.length === 0 ? (
           <p className="text-sm text-muted">Todavía no guardaste ningún backtest.</p>
         ) : (
-          <div className="rounded-xl border border-line overflow-hidden bg-surface">
-            <table className="w-full text-sm">
+          <div className="rounded-xl border border-line overflow-x-auto bg-surface">
+            <table className="w-full text-sm min-w-[700px]">
               <thead>
                 <tr className="bg-surface text-muted text-left border-b border-line">
                   <th className="px-4 py-3 font-medium">Fecha</th>

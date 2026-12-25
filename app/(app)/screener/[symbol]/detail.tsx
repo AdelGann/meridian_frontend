@@ -113,13 +113,13 @@ export default function SymbolDetail({ symbol }: { symbol: string }) {
 
   return (
     <div>
-      <div className="flex items-end justify-between mb-6">
+      <div className="flex flex-wrap items-end justify-between gap-3 mb-5 sm:mb-6">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-muted">
+          <h1 className="text-base sm:text-xl font-semibold tracking-tight text-muted">
             {symbol} <span className="text-sm font-normal">· {interval.toUpperCase()}</span>
           </h1>
           <div className="flex items-baseline gap-3 mt-1">
-            <span className="text-4xl font-semibold tabular-nums tracking-tight">
+            <span className="text-3xl sm:text-4xl font-semibold tabular-nums tracking-tight">
               {price !== null ? `$${price.toLocaleString("en-US", { maximumFractionDigits: 4 })}` : "—"}
             </span>
             {change24h !== null && (
@@ -135,34 +135,36 @@ export default function SymbolDetail({ symbol }: { symbol: string }) {
           </div>
         </div>
         <div className="text-right">
-          <div className="text-3xl font-semibold tabular-nums">{finalScore ?? "—"}</div>
+          <div className="text-2xl sm:text-3xl font-semibold tabular-nums">{finalScore ?? "—"}</div>
           <div className="text-xs text-muted">Score</div>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1 mb-6">
-        {INTERVALS.map((tf) => (
-          <button
-            key={tf}
-            onClick={() => setTimeframe(tf)}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-              interval === tf ? "bg-primary text-white" : "bg-surface text-muted hover:text-fg border border-line"
-            }`}
-          >
-            {tf.toUpperCase()}
-          </button>
-        ))}
-        {loading && (
-          <span className="flex items-center gap-1.5 text-xs text-muted ml-3">
-            <Loader2 size={14} className="animate-spin" /> cargando {interval.toUpperCase()}…
-          </span>
-        )}
-        <div className="ml-auto">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-4 sm:mb-6">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+          {INTERVALS.map((tf) => (
+            <button
+              key={tf}
+              onClick={() => setTimeframe(tf)}
+              className={`shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
+                interval === tf ? "bg-primary text-white" : "bg-surface text-muted hover:text-fg border border-line"
+              }`}
+            >
+              {tf.toUpperCase()}
+            </button>
+          ))}
+          {loading && (
+            <span className="flex items-center gap-1.5 text-xs text-muted ml-1 sm:ml-3 shrink-0">
+              <Loader2 size={14} className="animate-spin" /> cargando {interval.toUpperCase()}…
+            </span>
+          )}
+        </div>
+        <div className="sm:ml-auto shrink-0">
           <IndicatorsHelp />
         </div>
       </div>
 
-      <div className="rounded-xl border border-line bg-surface p-5 mb-6">
+      <div className="rounded-xl border border-line bg-surface p-4 sm:p-5 mb-5 sm:mb-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
             <h2 className="font-medium">Desglose del Score · {interval.toUpperCase()}</h2>
@@ -193,7 +195,7 @@ export default function SymbolDetail({ symbol }: { symbol: string }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-6 gap-2 mb-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-5">
           {metrics.map((m) => (
             <div key={m.label} className="rounded-lg bg-elevated/50 px-3 py-2">
               <div className="text-xs text-muted">{m.label}</div>
@@ -228,7 +230,7 @@ export default function SymbolDetail({ symbol }: { symbol: string }) {
         </div>
       </div>
 
-      <div className="rounded-xl border border-line bg-surface p-4 relative">
+      <div className="rounded-xl border border-line bg-surface p-3 sm:p-4 relative">
         <Chart data={data} support={support} livePrice={livePrice} interval={interval} ema50={ema50} ema200={ema200} />
         <ChartLegend />
         {loading && (
@@ -240,13 +242,13 @@ export default function SymbolDetail({ symbol }: { symbol: string }) {
         )}
       </div>
 
-      <div className="mt-6">
+      <div className="mt-5 sm:mt-6">
         <Predictor symbol={symbol} interval={interval} livePrice={livePrice} />
       </div>
 
-      <div className="mt-6 rounded-xl border border-line bg-surface p-5">
+      <div className="mt-5 sm:mt-6 rounded-xl border border-line bg-surface p-4 sm:p-5">
         <h2 className="font-medium mb-4">Indicadores · {interval.toUpperCase()}</h2>
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {indicators.map((m) => (
             <div key={m.label} className="rounded-lg bg-elevated/50 px-3 py-2">
               <div className="text-xs text-muted">{m.label}</div>
@@ -257,7 +259,7 @@ export default function SymbolDetail({ symbol }: { symbol: string }) {
         </div>
       </div>
 
-      <div className="mt-6 rounded-xl border border-line p-6">
+      <div className="mt-5 sm:mt-6 rounded-xl border border-line p-4 sm:p-6">
         <NewsBoard symbol={symbol} />
       </div>
     </div>
