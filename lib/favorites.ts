@@ -1,0 +1,8 @@
+export const DEFAULT_FAVORITES = [
+  "ETHUSDT",
+  "SOLUSDT",
+  "LINKUSDT",
+  "AVAXUSDT",
+  "BTCUSDT",
+  "BNBUSDT",
+];

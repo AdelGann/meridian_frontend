@@ -1,69 +1,106 @@
-import Image from "next/image";
+import Link from "next/link";
+import Logo from "@/components/logo";
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="min-h-screen flex flex-col">
+      {/* Navbar */}
+      <header className="flex items-center justify-between px-6 py-4 border-b border-line">
+        <Logo />
+        <nav className="flex items-center gap-6 text-sm text-muted">
+          <a href="#features" className="hover:text-fg transition-colors">Características</a>
+          <a href="#how" className="hover:text-fg transition-colors">Cómo funciona</a>
+          <Link
+            href="/login"
+            className="px-4 py-2 rounded-lg border border-line hover:border-accent hover:text-fg transition-colors"
+          >
+            Iniciar sesión
+          </Link>
+        </nav>
+      </header>
+
+      {/* Hero */}
+      <main
+        className="flex-1 flex flex-col items-center justify-center text-center px-6 py-24"
+        style={{
+          background:
+            "linear-gradient(135deg, rgba(37,99,235,0.10) 0%, transparent 45%, transparent 55%, rgba(96,165,250,0.06) 100%)",
+        }}
+      >
+        <div className="max-w-3xl mx-auto">
+          <span className="inline-flex items-center gap-2 text-xs font-medium text-accent bg-primary/10 border border-primary/30 rounded-full px-3 py-1 mb-6">
+            Evaluación honesta · sin cajas negras
+          </span>
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight leading-tight">
+            Señales de trading{" "}
+            <span className="text-primary-bright">transparentes</span> y{" "}
+            <span className="text-accent">medibles</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 text-lg text-muted max-w-xl mx-auto">
+            Indicadores técnicos calculados a mano, un scorer determinista y un
+            modelo de ML validado con walk-forward. Sin promesas de 100%: solo
+            datos y método.
           </p>
+          <div className="mt-8 flex items-center justify-center gap-4">
+            <Link
+              href="/dashboard"
+              className="px-6 py-3 rounded-lg bg-primary hover:bg-primary-bright font-medium transition-colors"
+            >
+              Ir al dashboard
+            </Link>
+            <Link
+              href="/login"
+              className="px-6 py-3 rounded-lg border border-line hover:border-accent font-medium transition-colors"
+            >
+              Crear cuenta
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Stats */}
+        <div className="grid grid-cols-3 gap-8 mt-20 text-center">
+          {[
+            { n: "4", l: "Indicadores a mano" },
+            { n: "0-100", l: "Score ponderado" },
+            { n: "walk-forward", l: "Validación sin leakage" },
+          ].map((s) => (
+            <div key={s.l} className="flex flex-col items-center">
+              <span className="text-3xl font-semibold text-accent">{s.n}</span>
+              <span className="text-sm text-muted mt-1">{s.l}</span>
+            </div>
+          ))}
         </div>
       </main>
+
+      {/* Features */}
+      <section id="features" className="border-t border-line px-6 py-20">
+        <div className="max-w-4xl mx-auto grid md:grid-cols-3 gap-8">
+          {[
+            {
+              t: "Motor determinista",
+              d: "EMA, RSI, ATR y soportes implementados desde cero con NumPy, sin librerías ocultas.",
+            },
+            {
+              t: "Scorer ponderado",
+              d: "Tendencia, soporte, RSI y volumen combinados en un Score de 0 a 100.",
+            },
+            {
+              t: "ML validado",
+              d: "Random Forest entrenado con walk-forward y control de data leakage.",
+            },
+          ].map((f) => (
+            <div key={f.t} className="p-6 rounded-xl bg-surface border border-line">
+              <div className="w-8 h-1 rounded bg-primary mb-4" />
+              <h3 className="font-semibold mb-2">{f.t}</h3>
+              <p className="text-sm text-muted leading-relaxed">{f.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <footer className="border-t border-line px-6 py-8 text-center text-sm text-muted">
+        Meridian — proyecto de investigación por cuenta propia.
+      </footer>
     </div>
   );
 }
